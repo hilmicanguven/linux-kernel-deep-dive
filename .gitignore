@@ -1,0 +1,32 @@
+# Large upstream source trees (fetched via scripts/fetch-sources.sh)
+/kernel/linux/
+/rootfs/
+
+# Out-of-tree build outputs & generated boot artifacts
+/build/
+/initramfs/
+/tftpboot/
+/nfsroot/
+
+# Out-of-tree kernel module build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+*.order
+*.symvers
+.*.cmd
+.tmp_versions/
+modules/*/Module.symvers
+modules/*/modules.order
+
+# Python bytecode cache (e.g., scripts/kgdb-mux.py)
+__pycache__/
+*.py[cod]
+
+# Editor / OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
