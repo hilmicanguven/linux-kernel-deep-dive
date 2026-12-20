@@ -6,13 +6,13 @@ This guide walks you through **learning Linux kernel internals by live debugging
 - **Live KGDB + KDB over UART** (`scripts/kgdb-mux.py` + `scripts/run-gdb-board.sh`) on physical BeaglePlay with zero extra hardware.
 - **Hardware JTAG** (SEGGER J-Link + OpenOCD) notes and safety requirements for early-boot / U-Boot hardware debugging.
 
-> **Path convention:** Run host commands from the root of your `beagleplay-linux` repository. Replace `/path/to/beagleplay-linux` with the absolute path to your local clone where needed (such as GDB's `lx-symbols`).
+> **Path convention:** Run host commands from the root of your `linux-kernel-deep-dive` repository. Replace `/path/to/linux-kernel-deep-dive` with the absolute path to your local clone where needed (such as GDB's `lx-symbols`).
 
 ---
 
 ## 1. Quick Start: Boot QEMU & Attach GDB
 
-Open **two terminals** in your `beagleplay-linux` directory:
+Open **two terminals** in your `linux-kernel-deep-dive` directory:
 
 ### Terminal 1 — Start QEMU paused, waiting for GDB
 ```bash
@@ -110,7 +110,7 @@ GDB pauses right at `start_kernel()` in `init/main.c` — the C entry point of t
    ```
 2. Pause GDB (`Ctrl-C` in Terminal 2) and tell GDB where to find module `.ko` symbols:
    ```gdb
-   lx-symbols /path/to/beagleplay-linux/modules/hello_debug
+   lx-symbols /path/to/linux-kernel-deep-dive/modules/hello_debug
    lx-lsmod
    b hello_proc_read
    b hello_proc_write
@@ -394,7 +394,7 @@ How `kgdb-mux.py` routes traffic on the fly:
    ```gdb
    (gdb) bt
    (gdb) lx-ps
-   (gdb) lx-symbols /path/to/beagleplay-linux/modules/hello_debug
+   (gdb) lx-symbols /path/to/linux-kernel-deep-dive/modules/hello_debug
    (gdb) b hello_proc_read
    (gdb) c
    ```

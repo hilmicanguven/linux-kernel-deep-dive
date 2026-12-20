@@ -4,7 +4,7 @@ This guide explains how to boot your newly built **mainline Linux 6.12 LTS** ker
 
 This gives you an ultra-fast **edit -> compile -> reboot -> test** cycle without touching the SD card.
 
-> **Path convention:** Run host commands from the root of your `beagleplay-linux` repository. Anywhere `/path/to/beagleplay-linux` appears (such as in U-Boot `nfsdir`), replace it with the absolute path to your local clone (for example, `/home/<user>/beagleplay-linux`).
+> **Path convention:** Run host commands from the root of your `linux-kernel-deep-dive` repository. Anywhere `/path/to/linux-kernel-deep-dive` appears (such as in U-Boot `nfsdir`), replace it with the absolute path to your local clone (for example, `/home/<user>/linux-kernel-deep-dive`).
 
 ---
 
@@ -78,13 +78,13 @@ This copies:
 
 ### Option A: Direct Static Ethernet (`192.168.10.2` ↔ `192.168.10.1`) — Saved `run netboot` Helper
 
-Define this reusable `netboot` helper once at the U-Boot `=>` prompt (replace `/path/to/beagleplay-linux/nfsroot` with your actual `nfsroot` path):
+Define this reusable `netboot` helper once at the U-Boot `=>` prompt (replace `/path/to/linux-kernel-deep-dive/nfsroot` with your actual `nfsroot` path):
 
 ```text
 setenv ipaddr 192.168.10.2
 setenv serverip 192.168.10.1
 setenv netmask 255.255.255.0
-setenv nfsdir /path/to/beagleplay-linux/nfsroot
+setenv nfsdir /path/to/linux-kernel-deep-dive/nfsroot
 
 setenv conarg 'console=ttyS2,115200n8 earlycon=ns16550a,mmio32,0x02800000'
 setenv set_nfsarg 'setenv nfsarg root=/dev/nfs nfsroot=${serverip}:${nfsdir},v3,tcp'
@@ -113,13 +113,13 @@ Notes:
 
 ### Option B: Router / Switch with DHCP
 
-If BeaglePlay and your Ubuntu PC are connected through a router/switch providing DHCP (replace `<HOST_IP>` and `/path/to/beagleplay-linux/nfsroot`):
+If BeaglePlay and your Ubuntu PC are connected through a router/switch providing DHCP (replace `<HOST_IP>` and `/path/to/linux-kernel-deep-dive/nfsroot`):
 
 ```text
 setenv autoload no
 dhcp
 setenv serverip <HOST_IP>
-setenv nfsdir /path/to/beagleplay-linux/nfsroot
+setenv nfsdir /path/to/linux-kernel-deep-dive/nfsroot
 
 setenv bootargs "console=ttyS2,115200n8 earlycon=ns16550a,mmio32,0x02800000 root=/dev/nfs nfsroot=${serverip}:${nfsdir},v3,tcp ip=dhcp rw nokaslr"
 
@@ -159,7 +159,7 @@ Understanding every piece of the boot sequence helps enormously when debugging e
 3. **`root=/dev/nfs`**
    - Tells the kernel's VFS not to mount a local block device (such as eMMC `/dev/mmcblk0p2` or an SD card), and instead mount `/` over the network via NFS (`CONFIG_ROOT_NFS=y`).
 
-4. **`nfsroot=${serverip}:/path/to/beagleplay-linux/nfsroot,v3,tcp`**
+4. **`nfsroot=${serverip}:/path/to/linux-kernel-deep-dive/nfsroot,v3,tcp`**
    - `${serverip}:<path>`: Your Ubuntu PC's IP and the directory exported in `/etc/exports`.
    - `v3`: Uses NFSv3 (simpler, faster, avoids NFSv4 UID/GID domain-mapping issues on a minimal BusyBox rootfs).
    - `tcp`: Uses TCP transport (reliable and required because our kernel enables `CONFIG_NFS_DISABLE_UDP_SUPPORT=y`).

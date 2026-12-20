@@ -19,7 +19,7 @@
 #define PROC_NAME "hello_debug"
 #define BUF_SIZE  128
 
-static char *greeting = "Hello from BeaglePlay kernel module";
+static char *greeting = "Hello from linux-kernel-deep-dive module";
 module_param(greeting, charp, 0644);
 MODULE_PARM_DESC(greeting, "Greeting string returned by /proc/hello_debug");
 
@@ -118,6 +118,6 @@ module_init(hello_debug_init);
 module_exit(hello_debug_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("BeaglePlay Linux Learning Project");
+MODULE_AUTHOR("Linux Kernel Deep Dive");
 MODULE_DESCRIPTION("Sample ARM64 kernel module for GDB, dynamic_debug, and ftrace");
 MODULE_VERSION("1.0");

@@ -1,4 +1,4 @@
-# BeaglePlay Linux 6.12 LTS Kernel Development & Debugging Project
+# Linux Kernel Deep Dive (Mainline 6.12 LTS — QEMU & BeaglePlay)
 
 A complete workspace for building **mainline Linux 6.12 LTS** for the **BeaglePlay (TI AM6254 ARM64)** board, learning kernel internals interactively with **QEMU + GDB**, deploying fast over **TFTP + NFS** to real hardware, and debugging live on-board with **`dynamic_debug`**, **`ftrace`**, **`kprobe_events`**, and **KGDB/KDB over UART**.
 
@@ -7,7 +7,7 @@ A complete workspace for building **mainline Linux 6.12 LTS** for the **BeaglePl
 ## Directory Layout
 
 ```text
-beagleplay-linux/
+linux-kernel-deep-dive/
 ├── kernel/
 │   ├── linux/                    # Mainline Linux 6.12 LTS git repo (fetched via fetch-sources.sh, gitignored)
 │   └── beagleplay-debug.config   # Debug, GDB scripts, ftrace, kprobes, KGDB/KDB, and NFS root config fragment
@@ -43,8 +43,8 @@ Run these steps once on a fresh Ubuntu/Debian host (`x86_64`) after cloning this
 
 ### 1. Clone this repository
 ```bash
-git clone <YOUR_REPO_URL> beagleplay-linux
-cd beagleplay-linux
+git clone https://github.com/hilmicanguven/linux-kernel-deep-dive.git
+cd linux-kernel-deep-dive
 ```
 
 ### 2. Install host dependencies
@@ -89,7 +89,7 @@ Follow these steps whenever you modify kernel source code, kernel configuration,
 
 1. **Enter the project folder:**
    ```bash
-   cd /path/to/beagleplay-linux
+   cd /path/to/linux-kernel-deep-dive
    ```
 
 2. **(Optional) Change kernel configuration:**
@@ -190,7 +190,7 @@ Follow these steps whenever you modify kernel source code, kernel configuration,
    - In the QEMU shell, load the module: `insmod /root/modules/hello_debug.ko`.
    - In GDB, press `Ctrl-C` and load module symbols + breakpoints:
      ```gdb
-     lx-symbols /path/to/beagleplay-linux/modules/hello_debug
+     lx-symbols /path/to/linux-kernel-deep-dive/modules/hello_debug
      b hello_proc_read
      b hello_proc_write
      c
@@ -209,12 +209,12 @@ Follow these steps whenever you modify kernel source code, kernel configuration,
    ```bash
    picocom -b 115200 /dev/ttyUSB0
    ```
-3. **Define the saved U-Boot helper command (`run netboot`) once** at the U-Boot `=>` prompt (direct static Ethernet `192.168.10.2` ↔ `192.168.10.1`; replace `/path/to/beagleplay-linux/nfsroot` with your absolute `nfsroot` path):
+3. **Define the saved U-Boot helper command (`run netboot`) once** at the U-Boot `=>` prompt (direct static Ethernet `192.168.10.2` ↔ `192.168.10.1`; replace `/path/to/linux-kernel-deep-dive/nfsroot` with your absolute `nfsroot` path):
    ```text
    setenv ipaddr 192.168.10.2
    setenv serverip 192.168.10.1
    setenv netmask 255.255.255.0
-   setenv nfsdir /path/to/beagleplay-linux/nfsroot
+   setenv nfsdir /path/to/linux-kernel-deep-dive/nfsroot
 
    setenv conarg 'console=ttyS2,115200n8 earlycon=ns16550a,mmio32,0x02800000'
    setenv set_nfsarg 'setenv nfsarg root=/dev/nfs nfsroot=${serverip}:${nfsdir},v3,tcp'

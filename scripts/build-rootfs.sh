@@ -46,7 +46,7 @@ root:x:0:
 EOF
 
 cat > "${STAGE}/etc/hostname" << 'EOF'
-beagleplay-lab
+linux-kernel-deep-dive
 EOF
 
 cat > "${STAGE}/init" << 'EOF'
@@ -63,7 +63,7 @@ echo 7 > /proc/sys/kernel/printk 2>/dev/null || true
 
 echo ""
 echo "==================================================="
-echo "  BeaglePlay ARM64 Linux Kernel Learning Lab"
+echo "  Linux Kernel Deep Dive — ARM64 Lab (QEMU & BeaglePlay)"
 echo "  Kernel: $(uname -a)"
 echo "  Modules in /root/modules (if built):"
 ls -la /root/modules 2>/dev/null || true

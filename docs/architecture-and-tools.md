@@ -1,4 +1,4 @@
-# BeaglePlay Linux Kernel Development: Technologies & Tools Guide
+# Linux Kernel Deep Dive: Technologies & Tools Guide
 
 This document explains every technology and tool used in this project, **what it is**, **why we use it**, and **how all the pieces fit together** for both local **QEMU + GDB** kernel debugging and real **BeaglePlay (TI AM625)** hardware development.
 
